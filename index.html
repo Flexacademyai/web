@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Theme init: runs before paint to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('seren-theme');
+        var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    }());
+  </script>
+
+  <!-- Security headers (supplemented by vercel.json server headers) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+
+  <!-- ── SEO Primary ───────────────────────────────────────── -->
+  <title>Seren Ritual | Luxury Skincare Rituals for Conscious Self-Care</title>
+  <meta name="description" content="Seren Ritual crafts luxury skincare rituals that transform your daily routine into a sacred act of self-care. Shop Ritual Oil, Sacred Serum &amp; Velvet Balm — consciously made.">
+  <link rel="canonical" href="https://www.serenritual.com/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- ── Hreflang ──────────────────────────────────────────── -->
+  <link rel="alternate" hreflang="en-us" href="https://www.serenritual.com/">
+  <link rel="alternate" hreflang="es-mx" href="https://www.serenritual.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://www.serenritual.com/">
+
+  <!-- ── Open Graph ────────────────────────────────────────── -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seren Ritual | Luxury Skincare Rituals for Conscious Self-Care">
+  <meta property="og:description" content="Transform your daily routine into a sacred act of self-care. Luxury skincare rituals crafted for the conscious woman.">
+  <meta property="og:url" content="https://www.serenritual.com/">
+  <meta property="og:image" content="https://www.serenritual.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seren Ritual — Transform the Ordinary Into Sacred">
+  <meta property="og:site_name" content="Seren Ritual">
+  <meta property="og:locale" content="en_US">
+
+  <!-- ── Twitter Card ──────────────────────────────────────── -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seren Ritual | Luxury Skincare Rituals">
+  <meta name="twitter:description" content="Transform your daily routine into a sacred act of self-care. Consciously crafted skincare rituals.">
+  <meta name="twitter:image" content="https://www.serenritual.com/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Seren Ritual luxury skincare">
+  <meta name="twitter:site" content="@serenritual">
+
+  <!-- ── Performance: preconnect fonts ────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- ── Critical CSS (inline to prevent FOUC) ────────────── -->
+  <style>
+    :root {
+      --brand-cream: #FAF7F2;
+      --brand-rose: #C4938A;
+      --brand-charcoal: #2C2826;
+      --brand-muted: #8B7B72;
+      --bg-primary: #FAF7F2;
+      --bg-surface: #F5F0E8;
+      --text-primary: #2C2826;
+      --text-secondary: #8B7B72;
+    }
+    [data-theme="dark"] {
+      --bg-primary: #1C1A18;
+      --bg-surface: #252220;
+      --text-primary: #F5EEE8;
+      --text-secondary: #B0A49C;
+      --brand-rose: #D4A89F;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+  </style>
+
+  <!-- ── Google Fonts ──────────────────────────────────────── -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ── Main stylesheet ───────────────────────────────────── -->
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- ── Schema.org JSON-LD ────────────────────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.serenritual.com/#organization",
+        "name": "Seren Ritual",
+        "url": "https://www.serenritual.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.serenritual.com/assets/og-image.png",
+          "width": 1200,
+          "height": 630
+        },
+        "description": "Luxury skincare rituals for conscious self-care",
+        "sameAs": [
+          "https://www.instagram.com/serenritual",
+          "https://www.tiktok.com/@serenritual",
+          "https://www.pinterest.com/serenritual"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.serenritual.com/#website",
+        "url": "https://www.serenritual.com",
+        "name": "Seren Ritual",
+        "description": "Luxury skincare rituals crafted to transform your daily routine into a sacred act of conscious self-care.",
+        "publisher": { "@id": "https://www.serenritual.com/#organization" },
+        "inLanguage": ["en-US", "es-MX"]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Seren Ritual — Featured Products",
+        "url": "https://www.serenritual.com/#products",
+        "numberOfItems": 3,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Product",
+              "name": "Ritual Oil",
+              "description": "A luminous face oil blended with rosehip, marula, and gold-infused botanicals for deep nourishment.",
+              "brand": { "@id": "https://www.serenritual.com/#organization" },
+              "url": "https://www.serenritual.com/products/ritual-oil",
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "USD",
+                "price": "78.00",
+                "availability": "https://schema.org/InStock"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Product",
+              "name": "Sacred Serum",
+              "description": "A concentrated ritual serum with hyaluronic spheres and adaptogenic herbs for visible transformation.",
+              "brand": { "@id": "https://www.serenritual.com/#organization" },
+              "url": "https://www.serenritual.com/products/sacred-serum",
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "USD",
+                "price": "95.00",
+                "availability": "https://schema.org/InStock"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Product",
+              "name": "Velvet Balm",
+              "description": "A rich sensory balm that melts into skin, restoring the barrier and sealing in the ritual.",
+              "brand": { "@id": "https://www.serenritual.com/#organization" },
+              "url": "https://www.serenritual.com/products/velvet-balm",
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "USD",
+                "price": "62.00",
+                "availability": "https://schema.org/InStock"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════ -->
+<header class="nav" role="banner">
+  <div class="nav__inner">
+
+    <a href="/" class="nav__logo" aria-label="Seren Ritual — return to home">
+      <span class="nav__logo-mark" aria-hidden="true">✦</span>
+      <span class="nav__logo-text">Seren Ritual</span>
+    </a>
+
+    <button class="nav__hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+    </button>
+
+    <nav class="nav__menu" id="main-nav" aria-label="Main navigation">
+      <ul class="nav__list" role="list">
+        <li><a href="#ritual" class="nav__link">The Ritual</a></li>
+        <li><a href="#products" class="nav__link">Shop</a></li>
+        <li><a href="#story" class="nav__link">Our Story</a></li>
+        <li><a href="#newsletter" class="nav__link">Journal</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <!-- Theme Toggle (UI Designer: accessible 3-state toggle) -->
+      <div class="theme-toggle" role="group" aria-label="Select color theme">
+        <button class="theme-toggle__btn" data-theme-val="light" aria-label="Light theme" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <button class="theme-toggle__btn" data-theme-val="dark" aria-label="Dark theme" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="theme-toggle__btn" data-theme-val="system" aria-label="System theme" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+        </button>
+      </div>
+
+      <a href="#products" class="btn btn--nav">Shop Now</a>
+    </div>
+
+  </div>
+</header>
+
+
+<main id="main-content">
+
+<!-- ════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-heading">
+
+  <!-- Atmospheric background -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__gradient"></div>
+    <!-- Botanical SVG illustration -->
+    <svg class="hero__botanical" viewBox="0 0 480 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.2" fill="none">
+        <ellipse cx="240" cy="300" rx="70" ry="180" transform="rotate(-18 240 300)" opacity=".18"/>
+        <ellipse cx="240" cy="300" rx="70" ry="180" transform="rotate(18 240 300)"  opacity=".18"/>
+        <ellipse cx="240" cy="300" rx="42" ry="130" transform="rotate(-50 240 300)" opacity=".12"/>
+        <ellipse cx="240" cy="300" rx="42" ry="130" transform="rotate(50 240 300)"  opacity=".12"/>
+        <line x1="240" y1="90" x2="240" y2="510" opacity=".2"/>
+        <circle cx="240" cy="300" r="10" fill="currentColor" opacity=".15"/>
+        <path d="M190 240 Q240 200 290 240" opacity=".15"/>
+        <path d="M180 340 Q240 295 300 340" opacity=".15"/>
+        <path d="M200 380 Q240 360 280 380" opacity=".1"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container hero__content">
+    <span class="hero__label">Conscious Skincare Rituals</span>
+
+    <h1 class="hero__heading" id="hero-heading">
+      Transform the<br>
+      <em>Ordinary</em> Into Sacred
+    </h1>
+
+    <p class="hero__sub">
+      Skincare rituals crafted to slow you down, connect you inward,
+      and reveal your most luminous self.
+    </p>
+
+    <div class="hero__ctas">
+      <a href="#products" class="btn btn--primary btn--lg">Begin Your Ritual</a>
+      <a href="#story"    class="btn btn--ghost   btn--lg">Discover Our Story</a>
+    </div>
+
+    <p class="hero__footnote">Free shipping over $75 &nbsp;·&nbsp; Consciously crafted &nbsp;·&nbsp; Cruelty-free</p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     THE SEREN RITUAL — 3 STEPS
+     ════════════════════════════════════════════ -->
+<section class="steps section" id="ritual" aria-labelledby="steps-heading">
+  <div class="container">
+
+    <header class="section__header fade-in">
+      <span class="section__eyebrow">The Method</span>
+      <h2 class="section__title" id="steps-heading">The Seren Ritual</h2>
+      <p class="section__subtitle">Three intentional steps. One transformative practice.</p>
+    </header>
+
+    <div class="steps__grid">
+
+      <article class="step-card fade-in" aria-labelledby="step-1">
+        <div class="step-card__icon" aria-hidden="true">
+          <!-- Water drop / Cleanse icon -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 10C32 10 18 30 18 42C18 50.8 24.3 57 32 57C39.7 57 46 50.8 46 42C46 30 32 10 32 10Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M25 46C25 49.3 28.1 51.5 32 51.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="step-card__num">01</span>
+        <h3 class="step-card__title" id="step-1">Cleanse</h3>
+        <p class="step-card__desc">Begin with intention. Remove the day and prepare a clean canvas for what comes next. Our cleansers honour your skin's natural rhythm without stripping its wisdom.</p>
+      </article>
+
+      <article class="step-card step-card--featured fade-in" aria-labelledby="step-2">
+        <div class="step-card__icon" aria-hidden="true">
+          <!-- Leaf / Nourish icon -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="32" y1="12" x2="32" y2="54" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M32 30Q20 22 12 26Q20 38 32 34Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M32 30Q44 22 52 26Q44 38 32 34Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M32 44Q24 38 18 42Q24 52 32 48Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M32 44Q40 38 46 42Q40 52 32 48Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="step-card__num">02</span>
+        <h3 class="step-card__title" id="step-2">Nourish</h3>
+        <p class="step-card__desc">Feed your skin with purpose. Botanical actives, adaptogens, and time-honoured ingredients work in harmony to restore radiance from within and illuminate what was already there.</p>
+      </article>
+
+      <article class="step-card fade-in" aria-labelledby="step-3">
+        <div class="step-card__icon" aria-hidden="true">
+          <!-- Star / Restore icon -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 14L35 23H44.5L37 28.5L39.5 37.5L32 32.5L24.5 37.5L27 28.5L19.5 23H29Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 46Q32 40 44 46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 52Q32 44 48 52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="step-card__num">03</span>
+        <h3 class="step-card__title" id="step-3">Restore</h3>
+        <p class="step-card__desc">Close with gratitude. Seal in the ritual with rich, restorative formulas that repair overnight and awaken radiance by morning — a promise renewed each day.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     PRODUCTS
+     ════════════════════════════════════════════ -->
+<section class="products section section--alt" id="products" aria-labelledby="products-heading">
+  <div class="container">
+
+    <header class="section__header fade-in">
+      <span class="section__eyebrow">The Collection</span>
+      <h2 class="section__title" id="products-heading">Your Ritual Essentials</h2>
+      <p class="section__subtitle">Each product is a chapter in your daily story of care.</p>
+    </header>
+
+    <div class="products__grid">
+
+      <!-- Product 1 -->
+      <article class="product-card fade-in" aria-labelledby="prod-1-name">
+        <a href="/products/ritual-oil" class="product-card__link" tabindex="0">
+          <div class="product-card__visual">
+            <div class="product-card__image product-card__image--rose" role="img" aria-label="Ritual Oil bottle — warm rose tones">
+              <svg viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="42" y="28" width="36" height="110" rx="8" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="48" y="12" width="24" height="18" rx="4" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="60" y1="30" x2="60" y2="12" stroke="currentColor" stroke-width="1.5"/>
+                <ellipse cx="60" cy="83" rx="12" ry="22" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              </svg>
+            </div>
+            <span class="product-card__badge">Bestseller</span>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__cat">Face Oil · 30ml</span>
+            <h3 class="product-card__name" id="prod-1-name">Ritual Oil</h3>
+            <p class="product-card__desc">Rosehip, marula &amp; gold-infused botanicals — a luminous veil of nourishment that transforms with every drop.</p>
+            <div class="product-card__foot">
+              <span class="product-card__price">$78</span>
+              <span class="product-card__arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Product 2 (featured) -->
+      <article class="product-card product-card--featured fade-in" aria-labelledby="prod-2-name">
+        <a href="/products/sacred-serum" class="product-card__link" tabindex="0">
+          <div class="product-card__visual">
+            <div class="product-card__image product-card__image--sage" role="img" aria-label="Sacred Serum bottle — deep sage green tones">
+              <svg viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="38" y="36" width="44" height="102" rx="10" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="48" y="16" width="24" height="22" rx="12" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="52" y="8"  width="16" height="12" rx="6"  stroke="currentColor" stroke-width="1.5"/>
+                <ellipse cx="60" cy="87" rx="14" ry="26" stroke="currentColor" stroke-width="1" opacity=".4"/>
+                <ellipse cx="60" cy="87" rx="6"  ry="12" stroke="currentColor" stroke-width="1" opacity=".25"/>
+              </svg>
+            </div>
+            <span class="product-card__badge product-card__badge--new">New</span>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__cat">Treatment Serum · 20ml</span>
+            <h3 class="product-card__name" id="prod-2-name">Sacred Serum</h3>
+            <p class="product-card__desc">Hyaluronic spheres &amp; adaptogenic herbs — concentrated ritual in a single, transformative drop of visible renewal.</p>
+            <div class="product-card__foot">
+              <span class="product-card__price">$95</span>
+              <span class="product-card__arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="product-card fade-in" aria-labelledby="prod-3-name">
+        <a href="/products/velvet-balm" class="product-card__link" tabindex="0">
+          <div class="product-card__visual">
+            <div class="product-card__image product-card__image--taupe" role="img" aria-label="Velvet Balm jar — warm taupe tones">
+              <svg viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="22" y="90"  width="76" height="60"  rx="6"  stroke="currentColor" stroke-width="1.5"/>
+                <ellipse cx="60" cy="90"  rx="38" ry="14" stroke="currentColor" stroke-width="1.5"/>
+                <ellipse cx="60" cy="102" rx="24" ry="8"  stroke="currentColor" stroke-width="1" opacity=".4"/>
+                <rect x="22" y="82" width="76" height="14" rx="3"  stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__cat">Rich Balm · 50ml</span>
+            <h3 class="product-card__name" id="prod-3-name">Velvet Balm</h3>
+            <p class="product-card__desc">A cocoon of restoration — seals the ritual, repairs the skin barrier, and awakens you to unimaginably soft skin by morning.</p>
+            <div class="product-card__foot">
+              <span class="product-card__price">$62</span>
+              <span class="product-card__arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+    </div>
+
+    <div class="products__more fade-in">
+      <a href="/collections/all" class="btn btn--outline btn--lg">View Full Collection</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     STORY / PHILOSOPHY
+     ════════════════════════════════════════════ -->
+<section class="story section" id="story" aria-labelledby="story-heading">
+  <div class="container">
+    <div class="story__grid">
+
+      <!-- Visual -->
+      <div class="story__visual fade-in" aria-hidden="true">
+        <div class="story__frame">
+          <svg class="story__art" viewBox="0 0 400 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Frame border -->
+            <rect x="30" y="30" width="340" height="460" rx="4" stroke="currentColor" stroke-width="0.8" opacity=".15"/>
+            <!-- Botanical framing elements -->
+            <g stroke="currentColor" stroke-width="1.4" fill="none" opacity=".12">
+              <path d="M30 160Q80 140 110 110Q140 80 160 40"/>
+              <path d="M75 145Q65 122 78 100"/>
+              <path d="M108 115Q98 95 105 75"/>
+              <ellipse cx="148" cy="38" rx="14" ry="26" transform="rotate(-28 148 38)"/>
+              <ellipse cx="168" cy="22" rx="11" ry="20" transform="rotate(-8 168 22)"/>
+              <path d="M370 360Q320 340 290 310Q260 280 240 240"/>
+              <path d="M325 345Q335 322 322 300"/>
+              <ellipse cx="252" cy="238" rx="14" ry="26" transform="rotate(152 252 238)"/>
+            </g>
+            <!-- Central circle motif -->
+            <circle cx="200" cy="260" r="110" stroke="currentColor" stroke-width="0.6" opacity=".1"/>
+            <circle cx="200" cy="260" r="80"  stroke="currentColor" stroke-width="0.6" opacity=".08"/>
+            <!-- Abstract face suggestion -->
+            <g stroke="currentColor" stroke-width="1.5" fill="none" opacity=".18">
+              <path d="M182 200Q188 178 204 176Q222 174 228 196Q234 218 228 244Q222 266 212 276Q202 286 190 280Q176 274 170 258Q164 240 168 218Q172 202 182 200Z"/>
+              <path d="M200 176Q210 158 216 146"/>
+              <path d="M190 280Q184 296 188 316"/>
+              <path d="M210 278Q216 290 213 306"/>
+              <!-- Eyes suggestion -->
+              <ellipse cx="193" cy="222" rx="5" ry="3.5" opacity=".6"/>
+              <ellipse cx="213" cy="220" rx="5" ry="3.5" opacity=".6"/>
+              <!-- Lips suggestion -->
+              <path d="M194 252Q200 257 206 252" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="story__content fade-in">
+        <span class="section__eyebrow">Our Philosophy</span>
+        <h2 class="story__title" id="story-heading">
+          Skincare as a<br>
+          <em>Sacred Practice</em>
+        </h2>
+        <p class="story__text">
+          We believe the most powerful beauty ritual isn't found in a product — it's found in the pause. In the moment you choose to slow down, to be present with yourself, to treat your skin as an extension of your inner world.
+        </p>
+        <p class="story__text">
+          Seren Ritual was born from that belief. Every formula is a meditation, every texture an invitation to return to yourself. We source from small, ethical farms and craft in small batches, because the earth's generosity deserves our deepest respect.
+        </p>
+
+        <ul class="story__values" role="list">
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Formulated without compromise — clean, potent, effective
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Sustainably sourced &amp; small-batch crafted with care
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Cruelty-free, vegan &amp; refillable packaging
+          </li>
+        </ul>
+
+        <a href="/our-story" class="btn btn--outline">Read Our Full Story</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TESTIMONIALS
+     ════════════════════════════════════════════ -->
+<section class="testimonials section section--alt" aria-labelledby="testimonials-heading">
+  <div class="container">
+
+    <header class="section__header fade-in">
+      <span class="section__eyebrow">The Community</span>
+      <h2 class="section__title" id="testimonials-heading">Rituals, Transformed</h2>
+    </header>
+
+    <div class="testimonials__grid">
+
+      <blockquote class="testimonial fade-in">
+        <div class="testimonial__stars" aria-label="5 out of 5 stars" role="img">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <p class="testimonial__text">"The Ritual Oil completely changed my relationship with my skin. I don't just apply it — I take five minutes to be present. My skin has never looked better, but more importantly, I've never felt more connected to myself."</p>
+        <footer class="testimonial__footer">
+          <span class="testimonial__name">Sofia R.</span>
+          <span class="testimonial__detail">Verified Buyer · Ritual Oil</span>
+        </footer>
+      </blockquote>
+
+      <blockquote class="testimonial testimonial--featured fade-in">
+        <div class="testimonial__stars" aria-label="5 out of 5 stars" role="img">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <p class="testimonial__text">"I was skeptical about a $95 serum, but Sacred Serum is unlike anything I've tried. Three weeks in, my texture has smoothed, my dark spots are visibly lighter, and my skin genuinely glows. Applying it has become my favourite moment of the day."</p>
+        <footer class="testimonial__footer">
+          <span class="testimonial__name">Camille T.</span>
+          <span class="testimonial__detail">Verified Buyer · Sacred Serum</span>
+        </footer>
+      </blockquote>
+
+      <blockquote class="testimonial fade-in">
+        <div class="testimonial__stars" aria-label="5 out of 5 stars" role="img">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <p class="testimonial__text">"Seren Ritual understands something most brands don't: skincare is spiritual. The Velvet Balm smells like a garden at dusk and leaves my skin so soft I forget I have it on. Worth every penny — and then some."</p>
+        <footer class="testimonial__footer">
+          <span class="testimonial__name">Isabelle M.</span>
+          <span class="testimonial__detail">Verified Buyer · Velvet Balm</span>
+        </footer>
+      </blockquote>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     NEWSLETTER / EMAIL CAPTURE
+     ════════════════════════════════════════════ -->
+<section class="newsletter section" id="newsletter" aria-labelledby="newsletter-heading">
+  <div class="container">
+    <div class="newsletter__card fade-in">
+
+      <div class="newsletter__content">
+        <span class="section__eyebrow">The Journal</span>
+        <h2 class="newsletter__title" id="newsletter-heading">Join the Ritual</h2>
+        <p class="newsletter__desc">Be the first to receive new rituals, seasonal collections, and invitations to slow down. Unsubscribe any time — we only send what matters.</p>
+      </div>
+
+      <!-- Security: honeypot + input sanitization in JS + rate limiting -->
+      <form class="newsletter__form" id="newsletter-form" novalidate aria-label="Newsletter subscription">
+
+        <!-- Honeypot (Security Engineer: traps automated bots) -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="hp-field">Leave this empty</label>
+          <input type="text" id="hp-field" name="_hp" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="sub-name">First Name</label>
+            <input
+              class="form-input"
+              type="text"
+              id="sub-name"
+              name="name"
+              placeholder="Your name"
+              autocomplete="given-name"
+              maxlength="50"
+              aria-required="true"
+            >
+          </div>
+
+          <div class="form-group form-group--email">
+            <label class="form-label" for="sub-email">Email Address</label>
+            <div class="form-input-wrap">
+              <input
+                class="form-input"
+                type="email"
+                id="sub-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                maxlength="254"
+                aria-required="true"
+                aria-describedby="sub-hint"
+              >
+              <button type="submit" class="btn btn--primary form-submit" aria-label="Subscribe to the Seren Ritual journal">
+                <span class="form-submit__text">Begin</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+            <span id="sub-hint" class="form-hint">We respect your privacy. No spam, ever.</span>
+          </div>
+        </div>
+
+        <div class="form-message" id="form-message" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+
+    <div class="footer__grid">
+
+      <!-- Brand column -->
+      <div class="footer__brand">
+        <a href="/" class="footer__logo" aria-label="Seren Ritual home">
+          <span aria-hidden="true">✦</span> Seren Ritual
+        </a>
+        <p class="footer__tagline">Sacred skincare for the conscious woman.</p>
+        <div class="footer__social" aria-label="Follow us on social media">
+          <a href="https://www.instagram.com/serenritual" class="footer__social-link" aria-label="Seren Ritual on Instagram" rel="noopener noreferrer" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@serenritual" class="footer__social-link" aria-label="Seren Ritual on TikTok" rel="noopener noreferrer" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <a href="https://www.pinterest.com/serenritual" class="footer__social-link" aria-label="Seren Ritual on Pinterest" rel="noopener noreferrer" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83l1.22-5.14s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .89-.57 2.23-.87 3.47-.25 1.04.52 1.88 1.53 1.88 1.84 0 3.08-2.37 3.08-5.18 0-2.14-1.44-3.74-4.05-3.74-2.95 0-4.8 2.21-4.8 4.67 0 .85.25 1.44.64 1.9.18.21.2.3.14.54l-.2.77c-.06.24-.25.33-.46.24-1.29-.53-1.9-1.96-1.9-3.57 0-2.65 2.24-5.83 6.69-5.83 3.59 0 5.95 2.61 5.95 5.41 0 3.71-2.05 6.47-5.08 6.47a3.1 3.1 0 0 1-2.29-1.16l-.64 2.45c-.23.86-.84 1.95-1.26 2.61.95.28 1.95.43 2.98.43 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop nav -->
+      <nav class="footer__nav" aria-label="Shop navigation">
+        <h3 class="footer__nav-title">Shop</h3>
+        <ul class="footer__nav-list" role="list">
+          <li><a href="/collections/face-oils" class="footer__nav-link">Face Oils</a></li>
+          <li><a href="/collections/serums"    class="footer__nav-link">Serums</a></li>
+          <li><a href="/collections/balms"     class="footer__nav-link">Balms &amp; Treatments</a></li>
+          <li><a href="/collections/sets"      class="footer__nav-link">Ritual Sets</a></li>
+          <li><a href="/collections/all"       class="footer__nav-link">Full Collection</a></li>
+        </ul>
+      </nav>
+
+      <!-- Discover nav -->
+      <nav class="footer__nav" aria-label="Brand navigation">
+        <h3 class="footer__nav-title">Discover</h3>
+        <ul class="footer__nav-list" role="list">
+          <li><a href="/our-story"      class="footer__nav-link">Our Story</a></li>
+          <li><a href="/ingredients"    class="footer__nav-link">Our Ingredients</a></li>
+          <li><a href="/sustainability" class="footer__nav-link">Sustainability</a></li>
+          <li><a href="/journal"        class="footer__nav-link">The Journal</a></li>
+          <li><a href="/stockists"      class="footer__nav-link">Stockists</a></li>
+        </ul>
+      </nav>
+
+      <!-- Support nav -->
+      <nav class="footer__nav" aria-label="Support navigation">
+        <h3 class="footer__nav-title">Support</h3>
+        <ul class="footer__nav-list" role="list">
+          <li><a href="/faq"      class="footer__nav-link">FAQ</a></li>
+          <li><a href="/shipping" class="footer__nav-link">Shipping &amp; Returns</a></li>
+          <li><a href="/contact"  class="footer__nav-link">Contact Us</a></li>
+          <li><a href="/privacy"  class="footer__nav-link">Privacy Policy</a></li>
+          <li><a href="/terms"    class="footer__nav-link">Terms of Service</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© <span id="copyright-year">2025</span> Seren Ritual. All rights reserved.</p>
+      <p class="footer__made">Made with intention, for the conscious woman.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

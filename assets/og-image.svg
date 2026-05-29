@@ -1,0 +1,51 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#2C2826"/>
+
+  <!-- Gradient overlays -->
+  <defs>
+    <radialGradient id="g1" cx="72%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#C4938A" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#2C2826" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="18%" cy="80%" r="52%">
+      <stop offset="0%" stop-color="#6B7C5C" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#2C2826" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+
+  <!-- Botanical motif right -->
+  <g stroke="#FAF7F2" stroke-width="1.2" fill="none" opacity=".07">
+    <ellipse cx="980" cy="315" rx="80" ry="210" transform="rotate(-18 980 315)"/>
+    <ellipse cx="980" cy="315" rx="80" ry="210" transform="rotate(18 980 315)"/>
+    <ellipse cx="980" cy="315" rx="48" ry="148" transform="rotate(-50 980 315)"/>
+    <ellipse cx="980" cy="315" rx="48" ry="148" transform="rotate(50 980 315)"/>
+    <line x1="980" y1="105" x2="980" y2="525"/>
+    <circle cx="980" cy="315" r="10" fill="#FAF7F2"/>
+  </g>
+
+  <!-- Divider line left -->
+  <line x1="120" y1="80" x2="120" y2="550" stroke="#C4938A" stroke-width="1" opacity=".3"/>
+
+  <!-- Brand mark -->
+  <text x="148" y="88" font-family="Georgia, serif" font-size="16" fill="#C4938A" letter-spacing="4" opacity=".8">✦  SERENRITUAL.COM</text>
+
+  <!-- Main headline -->
+  <text x="148" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="80" font-weight="300" fill="#FAF7F2" letter-spacing="2">Seren Ritual</text>
+
+  <!-- Tagline italic -->
+  <text x="150" y="356" font-family="Georgia, serif" font-size="30" font-style="italic" fill="#C4938A" letter-spacing="1">Transform the Ordinary Into Sacred</text>
+
+  <!-- Thin rule -->
+  <line x1="148" y1="396" x2="620" y2="396" stroke="#C4938A" stroke-width="0.8" opacity=".38"/>
+
+  <!-- Sub copy -->
+  <text x="148" y="438" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#FAF7F2" opacity=".45" letter-spacing="1">Luxury Skincare Rituals for Conscious Self-Care</text>
+
+  <!-- Product tags -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#FAF7F2" opacity=".32" letter-spacing="2">
+    <text x="148" y="496">RITUAL OIL  ·  SACRED SERUM  ·  VELVET BALM</text>
+  </g>
+</svg>
